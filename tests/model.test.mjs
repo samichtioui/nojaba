@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {normalizeNumber,numericValue,isCorrect,validateLesson,flattenQuestions,signature,freshProgress,restoreProgress,score} from '../public/assets/js/model.js';
+const lesson=validateLesson(JSON.parse(await readFile(new URL('../public/assets/data/lesson.json',import.meta.url),'utf8')));
+test('les données de démonstration sont valides et bilingues',()=>{assert.equal(lesson.stations.length,4);assert.equal(flattenQuestions(lesson).length,12);assert.ok(lesson.title.ar);});
+test('reconnaît les chiffres arabes, persans et les séparateurs décimaux',()=>{assert.equal(normalizeNumber(' ٤٫٧٢ '),'4.72');assert.equal(numericValue('۱۲,۵'),12.5);assert.equal(numericValue('−3.4'),-3.4);});
+test('refuse les valeurs vides et expressions non numériques',()=>{for(const n of ['', 'NaN','Infinity','2+2','1e2','1.2.3','2a'])assert.equal(numericValue(n),null);});
+test('compare les réponses numériques sans exiger une écriture identique',()=>{assert.ok(isCorrect('٠٫٧٠','0.7'));assert.ok(isCorrect('2,750','2.75'));assert.equal(isCorrect('0.701','0.7'),false);assert.equal(isCorrect('','0'),false);});
+test('rejette une leçon sans station',()=>{assert.throws(()=>validateLesson({...lesson,stations:[]}));});
+test('rejette les identifiants en double et réponses invalides',()=>{let x=structuredClone(lesson);x.stations[1].id=x.stations[0].id;assert.throws(()=>validateLesson(x));x=structuredClone(lesson);x.stations[0].questions[0].answer='abc';assert.throws(()=>validateLesson(x));});
+test('signature sensible au contenu',()=>{let x=structuredClone(lesson);x.stations[0].questions[0].prompt.fr+=' ?';assert.notEqual(signature(x),signature(lesson));});
+test('restaure la progression et calcule le score',()=>{const p=freshProgress(lesson);p.attempts=1;p.results.push({questionId:'q1',correct:true,attempts:1,hintUsed:false});assert.equal(score(p),3);assert.deepEqual(restoreProgress(p,lesson),p);assert.equal(restoreProgress({...p,lessonSignature:'invalid'},lesson).results.length,0);});
+test('refuse les progressions incohérentes',()=>{let p=freshProgress(lesson);p.index=3;assert.equal(restoreProgress(p,lesson).index,0);p=freshProgress(lesson);p.results.push({questionId:'wrong',correct:true,attempts:1,hintUsed:false});assert.equal(restoreProgress(p,lesson).results.length,0);});

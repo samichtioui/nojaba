@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "decimal-orbits-demo",
+  "title": {"fr":"Mission : atlas des nombres","ar":"مهمّة: أطلس الأعداد"},
+  "description": {"fr":"Entraîne-toi au calcul mental et explore les nombres décimaux.","ar":"تدرّب على الحساب الذهني واستكشف الأعداد العشرية."},
+  "stations": [
+    {
+      "id": "place-value",
+      "title": {"fr":"Laboratoire des décimales","ar":"مختبر الأعداد العشرية"},
+      "description":{"fr":"Observe les chiffres et leur valeur.","ar":"لاحظ الأرقام وقيمتها."},
+      "questions": [
+        {"id":"q1","prompt":{"fr":"Quelle est la valeur du chiffre 7 dans 4,72 ?","ar":"ما قيمة الرقم ٧ في العدد ٤٫٧٢؟"},"answer":"0.7","hint":{"fr":"Le premier chiffre après la virgule représente les dixièmes.","ar":"الرقم الأول بعد الفاصلة يمثّل الأعشار."},"explanation":{"fr":"7 dixièmes valent 0,7.","ar":"سبعة أعشار تساوي ٠٫٧."}},
+        {"id":"q2","prompt":{"fr":"Écris 3 unités et 8 centièmes sous forme décimale.","ar":"اكتب ٣ وحدات و٨ أجزاء من المائة كعدد عشري."},"answer":"3.08","hint":{"fr":"Place un zéro dans la colonne des dixièmes.","ar":"ضع صفراً في منزلة الأعشار."},"explanation":{"fr":"3 + 0,08 = 3,08.","ar":"٣ + ٠٫٠٨ = ٣٫٠٨."}},
+        {"id":"q3","prompt":{"fr":"Calcule : 6,4 + 0,06","ar":"احسب: ٦٫٤ + ٠٫٠٦"},"answer":"6.46","hint":{"fr":"Écris 6,4 comme 6,40.","ar":"اكتب ٦٫٤ على شكل ٦٫٤٠."},"explanation":{"fr":"40 centièmes + 6 centièmes = 46 centièmes.","ar":"٤٠ جزءاً من المائة + ٦ أجزاء = ٤٦ جزءاً."}}
+      ]
+    },
+    {
+      "id":"scale",
+      "title":{"fr":"Observatoire des échelles","ar":"مرصد المقاييس"},
+      "description":{"fr":"Multiplie et divise par les puissances de dix.","ar":"اضرب واقسم باستعمال قوى العدد عشرة."},
+      "questions":[
+        {"id":"q4","prompt":{"fr":"Calcule : 8,26 × 10","ar":"احسب: ٨٫٢٦ × ١٠"},"answer":"82.6","hint":{"fr":"Chaque chiffre prend une valeur dix fois plus grande.","ar":"تصبح قيمة كل رقم أكبر بعشر مرات."},"explanation":{"fr":"8,26 × 10 = 82,6.","ar":"٨٫٢٦ × ١٠ = ٨٢٫٦."}},
+        {"id":"q5","prompt":{"fr":"Calcule : 45,9 ÷ 100","ar":"احسب: ٤٥٫٩ ÷ ١٠٠"},"answer":"0.459","hint":{"fr":"Divise par dix deux fois.","ar":"اقسم على عشرة مرتين."},"explanation":{"fr":"45,9 ÷ 10 = 4,59 ; puis ÷ 10 = 0,459.","ar":"٤٥٫٩ ÷ ١٠ = ٤٫٥٩، ثم ÷ ١٠ = ٠٫٤٥٩."}},
+        {"id":"q6","prompt":{"fr":"Calcule : 0,036 × 1000","ar":"احسب: ٠٫٠٣٦ × ١٠٠٠"},"answer":"36","hint":{"fr":"Multiplie par dix trois fois.","ar":"اضرب في عشرة ثلاث مرات."},"explanation":{"fr":"0,036 × 1000 = 36.","ar":"٠٫٠٣٦ × ١٠٠٠ = ٣٦."}}
+      ]
+    },
+    {
+      "id":"measure",
+      "title":{"fr":"Station des mesures","ar":"محطّة القياسات"},
+      "description":{"fr":"Résous des situations inspirées du quotidien.","ar":"حلّ مسائل من الحياة اليومية."},
+      "questions":[
+        {"id":"q7","prompt":{"fr":"Un ruban mesure 2,35 m. Combien de centimètres mesure-t-il ?","ar":"طول شريط ٢٫٣٥ م. كم يساوي طوله بالسنتيمتر؟"},"answer":"235","hint":{"fr":"1 mètre = 100 centimètres.","ar":"المتر الواحد يساوي ١٠٠ سنتيمتر."},"explanation":{"fr":"2,35 × 100 = 235 cm.","ar":"٢٫٣٥ × ١٠٠ = ٢٣٥ سم."}},
+        {"id":"q8","prompt":{"fr":"Une bouteille contient 0,75 L. Combien de millilitres contient-elle ?","ar":"تحتوي قارورة على ٠٫٧٥ لتر. كم فيها من المليلترات؟"},"answer":"750","hint":{"fr":"1 litre = 1000 millilitres.","ar":"اللتر الواحد يساوي ١٠٠٠ مليلتر."},"explanation":{"fr":"0,75 × 1000 = 750 mL.","ar":"٠٫٧٥ × ١٠٠٠ = ٧٥٠ مل."}},
+        {"id":"q9","prompt":{"fr":"10 cahiers identiques coûtent 27,50 €. Quel est le prix d’un cahier en euros ?","ar":"ثمن ١٠ دفاتر متساوية هو ٢٧٫٥٠ يورو. ما ثمن الدفتر الواحد باليورو؟"},"answer":"2.75","hint":{"fr":"Partage le prix total en 10 parts égales.","ar":"اقسم الثمن الجملي على ١٠."},"explanation":{"fr":"27,50 ÷ 10 = 2,75 €.","ar":"٢٧٫٥٠ ÷ ١٠ = ٢٫٧٥ يورو."}}
+      ]
+    },
+    {
+      "id":"final",
+      "title":{"fr":"Horizon des défis","ar":"أفق التحدّيات"},
+      "description":{"fr":"Combine tes nouvelles connaissances.","ar":"اجمع معارفك الجديدة."},
+      "questions":[
+        {"id":"q10","prompt":{"fr":"Calcule : 12,5 × 0,1","ar":"احسب: ١٢٫٥ × ٠٫١"},"answer":"1.25","hint":{"fr":"Multiplier par 0,1 revient à diviser par 10.","ar":"الضرب في ٠٫١ يعادل القسمة على ١٠."},"explanation":{"fr":"12,5 ÷ 10 = 1,25.","ar":"١٢٫٥ ÷ ١٠ = ١٫٢٥."}},
+        {"id":"q11","prompt":{"fr":"Calcule : 3,6 × 100 + 4","ar":"احسب: ٣٫٦ × ١٠٠ + ٤"},"answer":"364","hint":{"fr":"Effectue la multiplication avant l’addition.","ar":"أنجز الضرب قبل الجمع."},"explanation":{"fr":"3,6 × 100 = 360 ; 360 + 4 = 364.","ar":"٣٫٦ × ١٠٠ = ٣٦٠، ثم ٣٦٠ + ٤ = ٣٦٤."}},
+        {"id":"q12","prompt":{"fr":"Quel nombre multiplié par 100 donne 57 ?","ar":"ما العدد الذي إذا ضربناه في ١٠٠ نحصل على ٥٧؟"},"answer":"0.57","hint":{"fr":"Utilise l’opération inverse.","ar":"استعمل العملية العكسية."},"explanation":{"fr":"57 ÷ 100 = 0,57.","ar":"٥٧ ÷ ١٠٠ = ٠٫٥٧."}}
+      ]
+    }
+  ]
+}
